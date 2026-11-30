@@ -54,6 +54,39 @@ ui <- do.call(navbarPage, c(
       .well { background: #F7F9FB; border: 1px solid #E3EAF0; }
       .navbar-brand { font-weight: 700; }
 
+      /* Faixa do topo em azul (o mesmo CORES$principal dos graficos), com
+         letras brancas. O titulo ocupa uma linha so dele em qualquer
+         largura: com a fonte maior, dividir a linha com dez abas apertaria. */
+      .navbar-default { background: #2C5F8A; border-color: #2C5F8A; }
+      .navbar-default .navbar-header { float: none; }
+      .navbar-default .navbar-brand,
+      .navbar-default .navbar-brand:hover,
+      .navbar-default .navbar-brand:focus {
+        color: #FFFFFF;
+        font-size: 28px;
+        height: auto;
+        padding-top: 20px;
+        padding-bottom: 12px;
+      }
+      .navbar-default .navbar-nav > li > a,
+      .navbar-default .navbar-nav > li > a:hover,
+      .navbar-default .navbar-nav > li > a:focus { color: #FFFFFF; }
+      .navbar-default .navbar-nav > li > a:hover,
+      .navbar-default .navbar-nav > li > a:focus { background: #3A729F; }
+      /* Aba aberta: invertida, para continuar obvio onde se esta. */
+      .navbar-default .navbar-nav > .active > a,
+      .navbar-default .navbar-nav > .active > a:hover,
+      .navbar-default .navbar-nav > .active > a:focus {
+        background: #FFFFFF;
+        color: #2C5F8A;
+        font-weight: 700;
+      }
+      /* Botao de menu do celular, que era cinza sobre cinza. */
+      .navbar-default .navbar-toggle { border-color: #FFFFFF; margin-top: 18px; }
+      .navbar-default .navbar-toggle .icon-bar { background: #FFFFFF; }
+      .navbar-default .navbar-toggle:hover,
+      .navbar-default .navbar-toggle:focus { background: #3A729F; }
+
       /* Barra de controles fixa enquanto o conteudo rola.
          Duas pecas, e as duas sao necessarias:
          1) a linha do sidebarLayout vira flex, para a COLUNA da esquerda
