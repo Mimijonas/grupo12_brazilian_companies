@@ -326,7 +326,7 @@ pre { background: #f6f6f6 !important; -webkit-print-color-adjust: exact; print-c
 <h4 class="author">Camila Ogawa</h4>
 <h4 class="author">Henrique Kotelok</h4>
 <h4 class="author">Maria Oliveira</h4>
-<h4 class="date">26 de novembro de 2026</h4>
+<h4 class="date">30 de novembro de 2026</h4>
 
 
 <div id="TOC">
@@ -761,7 +761,7 @@ empresas.</p>
 <tbody>
 <tr class="odd">
 <td align="left">Mínimo</td>
-<td align="right">R$ 150.000</td>
+<td align="right">R$ 150.000,09</td>
 </tr>
 <tr class="even">
 <td align="left">1º percentil</td>
@@ -1659,27 +1659,27 @@ quantificados nesta seção.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="right">R$ 100,0 bi</td>
+<td align="right">R$ 100.000.000.000</td>
 <td align="right">184</td>
 </tr>
 <tr class="even">
-<td align="right">R$ 20,0 bi</td>
+<td align="right">R$ 20.000.000.000</td>
 <td align="right">26</td>
 </tr>
 <tr class="odd">
-<td align="right">R$ 1000,0 bi</td>
+<td align="right">R$ 999.999.999.999</td>
 <td align="right">23</td>
 </tr>
 <tr class="even">
-<td align="right">R$ 18,0 bi</td>
+<td align="right">R$ 18.000.000.000</td>
 <td align="right">5</td>
 </tr>
 <tr class="odd">
-<td align="right">R$ 999,0 bi</td>
+<td align="right">R$ 999.000.000.000</td>
 <td align="right">2</td>
 </tr>
 <tr class="even">
-<td align="right">R$ 1000,0 bi</td>
+<td align="right">R$ 999.999.000.000</td>
 <td align="right">2</td>
 </tr>
 </tbody>
@@ -1688,10 +1688,13 @@ quantificados nesta seção.</p>
 0,185 por cento da base, com capital
 declarado igual ou superior a dez bilhões de reais. A Tabela
 <a href="#tab:qualidade-numeros">3.8</a> mostra que esses valores não são diversos: o mais
-frequente aparece em 184 cadastros
-distintos, e o segundo, R$ 20.000.000.000, consiste em
-doze noves seguidos, padrão que corresponde ao preenchimento de um campo até
-o seu limite de dígitos e não a uma quantia.</p>
+frequente, R$ 100.000.000.000, aparece em
+184 cadastros distintos. O
+terceiro,
+R$ 999.999.999.999, declarado por
+23 empresas, consiste em doze noves
+seguidos, padrão que corresponde ao preenchimento de um campo até o seu limite
+de dígitos e não a uma quantia.</p>
 <p>A repetição é o argumento decisivo. Empresas diferentes, com razões sociais
 sem relação aparente, declarando exatamente cem bilhões de reais não
 constituem coincidência econômica. O padrão é o de um valor usado como
@@ -1709,11 +1712,11 @@ máximo admitido, seja por registro de teste que permaneceu na base.</p>
 <span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a>                      <span class="fu">reais</span>(<span class="fu">mean</span>(empresas<span class="sc">$</span>capital_stock)),</span>
 <span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a>                      <span class="fu">reais</span>(<span class="fu">median</span>(empresas<span class="sc">$</span>capital_stock)),</span>
 <span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a>                      <span class="fu">reais_curto</span>(<span class="fu">sd</span>(empresas<span class="sc">$</span>capital_stock)),</span>
-<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a>                      <span class="fu">reais_curto</span>(<span class="fu">max</span>(empresas<span class="sc">$</span>capital_stock)),</span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a>                      <span class="fu">reais</span>(<span class="fu">max</span>(empresas<span class="sc">$</span>capital_stock)),</span>
 <span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a>                      <span class="fu">numero_pt</span>(g_total, <span class="dv">4</span>)),</span>
 <span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a>  <span class="st">`</span><span class="at">Recorte de análise</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">numero_pt</span>(n_validas), <span class="fu">reais_curto</span>(cap_total_sem),</span>
 <span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a>                           <span class="fu">reais</span>(media), <span class="fu">reais</span>(mediana), <span class="fu">reais_curto</span>(dp),</span>
-<span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a>                           <span class="fu">reais_curto</span>(<span class="fu">max</span>(capital)), <span class="fu">numero_pt</span>(g_obs, <span class="dv">4</span>)),</span>
+<span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a>                           <span class="fu">reais</span>(<span class="fu">max</span>(capital)), <span class="fu">numero_pt</span>(g_obs, <span class="dv">4</span>)),</span>
 <span id="cb15-18"><a href="#cb15-18" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span>, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
 <span id="cb15-19"><a href="#cb15-19" tabindex="-1"></a>)</span>
 <span id="cb15-20"><a href="#cb15-20" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(efeito, <span class="at">align =</span> <span class="fu">c</span>(<span class="st">&quot;l&quot;</span>, <span class="st">&quot;r&quot;</span>, <span class="st">&quot;r&quot;</span>), <span class="at">caption =</span> <span class="st">&quot;Efeito dos 262 valores implausíveis sobre as estatísticas da base. A coluna da esquerda inclui todos os cadastros; a da direita, apenas o recorte de análise.&quot;</span>)</span></code></pre></div>
@@ -1754,8 +1757,8 @@ máximo admitido, seja por registro de teste que permaneceu na base.</p>
 </tr>
 <tr class="even">
 <td align="left">Máximo</td>
-<td align="right">R$ 1000,0 bi</td>
-<td align="right">R$ 9,9 bi</td>
+<td align="right">R$ 999.999.999.999</td>
+<td align="right">R$ 9.888.717.805</td>
 </tr>
 <tr class="odd">
 <td align="left">Índice de Gini</td>
@@ -1777,9 +1780,9 @@ as duas.</p>
 estatístico. Uma análise que tomasse a média da base completa como medida de
 capital típico reportaria um valor errado por quase duas ordens de magnitude,
 e o erro seria produzido por menos de dois décimos de um por cento das
-observações. Já a mediana se altera de
-R$ 400.000 para R$ 400.000, variação
-desprezível, o que demonstra na prática a propriedade de resistência que
+observações. Já a mediana
+permanece em R$ 400.000 nas duas versões da base,
+o que demonstra na prática a propriedade de resistência que
 justifica a sua escolha.</p>
 <p>É este resultado que justifica a decisão de marcar, e não excluir, os
 registros implausíveis na importação: excluí-los produziria uma análise mais
@@ -1881,7 +1884,9 @@ contagem e valor, com companhias fechadas representando
 lida como efeito isolado da forma jurídica, dada a associação com o porte
 medida pelo V de Cramér de 0,311. A qualificação do
 responsável discriminou grupos com diferenças de mediana apreciáveis, mas com
-tamanho de efeito pequeno, o que recomenda cautela na sua interpretação.</p>
+tamanho de efeito médio,
+de 0,102, menor que o do porte, o que recomenda cautela na
+sua interpretação.</p>
 <p>O achado de maior consequência prática, no entanto, é o de qualidade do
 registro. Os 262 cadastros com capital declarado igual
 ou superior a dez bilhões de reais, que representam
@@ -2081,14 +2086,12 @@ possível se cada um implementasse a sua própria formatação.</p>
 <div id="apendice-ia" class="section level1 unnumbered">
 <h1>Apêndice C — Declaração de uso de inteligência artificial</h1>
 <p>Conforme exigido no enunciado do trabalho, registra-se o uso de ferramentas de
-inteligência artificial. Foi utilizado o assistente Claude, da Anthropic, no
-apoio à estruturação do código de importação e tratamento dos dados, na
-construção dos módulos do aplicativo interativo e na revisão da redação deste
-relatório. As decisões analíticas, a escolha das técnicas estatísticas, a
-interpretação dos resultados e a redação final são de responsabilidade dos
-autores. Todos os valores numéricos apresentados foram conferidos contra o
-arquivo de diagnóstico produzido pelo script <code>scripts/02_perfil.R</code>, gerado
-independentemente do texto.</p>
+inteligência artificial. O assistente Claude, da Anthropic, foi utilizado no
+desenvolvimento do código de importação e tratamento dos dados, no
+desenvolvimento do aplicativo interativo e no desenvolvimento e formatação
+deste relatório. A responsabilidade pelo conteúdo entregue é dos autores. Os
+valores numéricos apresentados são calculados pelo próprio código a partir dos
+dados.</p>
 </div>
 
 

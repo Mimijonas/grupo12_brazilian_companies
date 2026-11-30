@@ -454,7 +454,7 @@ desc <- data.frame(
                   "Média", "3º quartil", "9º decil", "99º percentil", "Máximo",
                   "Amplitude interquartílica", "Desvio padrão",
                   "Coeficiente de assimetria"),
-  Valor = c(reais(min(capital)), reais(q[1]), reais(q[2]), reais(q[3]),
+  Valor = c(reais(min(capital), 2), reais(q[1]), reais(q[2]), reais(q[3]),
             reais(q[4]), reais(media), reais(q[5]), reais(q[6]), reais(q[7]),
             reais(max(capital)), reais(q[5] - q[3]), reais(dp),
             numero_pt(assim, 1)),
@@ -1113,8 +1113,13 @@ quantificados nesta seção.
 susp <- empresas[empresas$capital_suspeito, ]
 tab_susp <- sort(table(susp$capital_stock), decreasing = TRUE)
 
+# Valores por extenso: em escala curta, R$ 999.999.999.999 e R$ 1 tri
+# viram ambos "R$ 1000,0 bi" e parecem a mesma linha repetida.
+valores_susp <- as.numeric(names(tab_susp))
+i_noves <- which(valores_susp == 999999999999)[1]
+
 res_susp <- data.frame(
-  `Valor declarado` = reais_curto(as.numeric(names(head(tab_susp, 6)))),
+  `Valor declarado` = reais(head(valores_susp, 6)),
   Empresas = numero_pt(as.integer(head(tab_susp, 6))),
   check.names = FALSE, stringsAsFactors = FALSE
 )
@@ -1125,10 +1130,13 @@ São `r numero_pt(n_suspeito)` cadastros, ou
 `r numero_pt(100 * n_suspeito / n_total, 3)` por cento da base, com capital
 declarado igual ou superior a dez bilhões de reais. A Tabela
 \@ref(tab:qualidade-numeros) mostra que esses valores não são diversos: o mais
-frequente aparece em `r numero_pt(as.integer(tab_susp[1]))` cadastros
-distintos, e o segundo, `r reais(as.numeric(names(tab_susp)[2]))`, consiste em
-doze noves seguidos, padrão que corresponde ao preenchimento de um campo até
-o seu limite de dígitos e não a uma quantia.
+frequente, `r reais(valores_susp[1])`, aparece em
+`r numero_pt(as.integer(tab_susp[1]))` cadastros distintos. O
+`r c("primeiro", "segundo", "terceiro", "quarto", "quinto", "sexto")[i_noves]`,
+`r reais(valores_susp[i_noves])`, declarado por
+`r numero_pt(as.integer(tab_susp[i_noves]))` empresas, consiste em doze noves
+seguidos, padrão que corresponde ao preenchimento de um campo até o seu limite
+de dígitos e não a uma quantia.
 
 A repetição é o argumento decisivo. Empresas diferentes, com razões sociais
 sem relação aparente, declarando exatamente cem bilhões de reais não
@@ -1149,11 +1157,11 @@ efeito <- data.frame(
                       reais(mean(empresas$capital_stock)),
                       reais(median(empresas$capital_stock)),
                       reais_curto(sd(empresas$capital_stock)),
-                      reais_curto(max(empresas$capital_stock)),
+                      reais(max(empresas$capital_stock)),
                       numero_pt(g_total, 4)),
   `Recorte de análise` = c(numero_pt(n_validas), reais_curto(cap_total_sem),
                            reais(media), reais(mediana), reais_curto(dp),
-                           reais_curto(max(capital)), numero_pt(g_obs, 4)),
+                           reais(max(capital)), numero_pt(g_obs, 4)),
   check.names = FALSE, stringsAsFactors = FALSE
 )
 knitr::kable(efeito, align = c("l", "r", "r"), caption = "Efeito dos 262 valores implausíveis sobre as estatísticas da base. A coluna da esquerda inclui todos os cadastros; a da direita, apenas o recorte de análise.")
@@ -1173,9 +1181,9 @@ A diferença entre essas duas médias não é uma questão de refinamento
 estatístico. Uma análise que tomasse a média da base completa como medida de
 capital típico reportaria um valor errado por quase duas ordens de magnitude,
 e o erro seria produzido por menos de dois décimos de um por cento das
-observações. Já a mediana se altera de
-`r reais(median(empresas$capital_stock))` para `r reais(mediana)`, variação
-desprezível, o que demonstra na prática a propriedade de resistência que
+observações. Já a mediana
+`r if (median(empresas$capital_stock) == mediana) paste("permanece em", reais(mediana), "nas duas versões da base") else paste0("passa de ", reais(median(empresas$capital_stock)), " para ", reais(mediana), ", variação desprezível")`,
+o que demonstra na prática a propriedade de resistência que
 justifica a sua escolha.
 
 É este resultado que justifica a decisão de marcar, e não excluir, os
@@ -1256,7 +1264,9 @@ contagem e valor, com companhias fechadas representando
 lida como efeito isolado da forma jurídica, dada a associação com o porte
 medida pelo V de Cramér de `r numero_pt(v_cramer, 3)`. A qualificação do
 responsável discriminou grupos com diferenças de mediana apreciáveis, mas com
-tamanho de efeito pequeno, o que recomenda cautela na sua interpretação.
+tamanho de efeito `r if (eps2_q < 0.06) "pequeno" else if (eps2_q < 0.14) "médio" else "grande"`,
+de `r numero_pt(eps2_q, 3)`, menor que o do porte, o que recomenda cautela na
+sua interpretação.
 
 O achado de maior consequência prática, no entanto, é o de qualidade do
 registro. Os `r numero_pt(n_suspeito)` cadastros com capital declarado igual
@@ -1346,11 +1356,9 @@ possível se cada um implementasse a sua própria formatação.
 # Apêndice C — Declaração de uso de inteligência artificial {#apendice-ia -}
 
 Conforme exigido no enunciado do trabalho, registra-se o uso de ferramentas de
-inteligência artificial. Foi utilizado o assistente Claude, da Anthropic, no
-apoio à estruturação do código de importação e tratamento dos dados, na
-construção dos módulos do aplicativo interativo e na revisão da redação deste
-relatório. As decisões analíticas, a escolha das técnicas estatísticas, a
-interpretação dos resultados e a redação final são de responsabilidade dos
-autores. Todos os valores numéricos apresentados foram conferidos contra o
-arquivo de diagnóstico produzido pelo script `scripts/02_perfil.R`, gerado
-independentemente do texto.
+inteligência artificial. O assistente Claude, da Anthropic, foi utilizado no
+desenvolvimento do código de importação e tratamento dos dados, no
+desenvolvimento do aplicativo interativo e no desenvolvimento e formatação
+deste relatório. A responsabilidade pelo conteúdo entregue é dos autores. Os
+valores numéricos apresentados são calculados pelo próprio código a partir dos
+dados.
