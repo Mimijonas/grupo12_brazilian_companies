@@ -22,11 +22,18 @@ for (arq in list.files("R", pattern = "\\.R$", full.names = TRUE)) source(arq)
 dados <- carrega_dados()
 
 # Uma linha por aba: numero, funcao de UI, funcao de servidor.
-# As abas 3 a 10 entram aqui conforme forem ficando prontas.
+# As dez abas do trabalho.
 ABAS <- list(
   list(ui = aba01UI, server = aba01Server, id = "aba01"),
   list(ui = aba02UI, server = aba02Server, id = "aba02"),
-  list(ui = aba03UI, server = aba03Server, id = "aba03")
+  list(ui = aba03UI, server = aba03Server, id = "aba03"),
+  list(ui = aba04UI, server = aba04Server, id = "aba04"),
+  list(ui = aba05UI, server = aba05Server, id = "aba05"),
+  list(ui = aba06UI, server = aba06Server, id = "aba06"),
+  list(ui = aba07UI, server = aba07Server, id = "aba07"),
+  list(ui = aba08UI, server = aba08Server, id = "aba08"),
+  list(ui = aba09UI, server = aba09Server, id = "aba09"),
+  list(ui = aba10UI, server = aba10Server, id = "aba10")
 )
 
 rodape <- tags$div(
@@ -46,6 +53,69 @@ ui <- do.call(navbarPage, c(
     header = tags$head(tags$style(HTML("
       .well { background: #F7F9FB; border: 1px solid #E3EAF0; }
       .navbar-brand { font-weight: 700; }
+
+      /* Faixa do topo em azul (o mesmo CORES$principal dos graficos), com
+         letras brancas. O titulo ocupa uma linha so dele em qualquer
+         largura: com a fonte maior, dividir a linha com dez abas apertaria. */
+      .navbar-default { background: #2C5F8A; border-color: #2C5F8A; }
+      .navbar-default .navbar-header { float: none; }
+      .navbar-default .navbar-brand,
+      .navbar-default .navbar-brand:hover,
+      .navbar-default .navbar-brand:focus {
+        color: #FFFFFF;
+        font-size: 28px;
+        height: auto;
+        padding-top: 20px;
+        padding-bottom: 12px;
+      }
+      .navbar-default .navbar-nav > li > a,
+      .navbar-default .navbar-nav > li > a:hover,
+      .navbar-default .navbar-nav > li > a:focus { color: #FFFFFF; }
+      .navbar-default .navbar-nav > li > a:hover,
+      .navbar-default .navbar-nav > li > a:focus { background: #3A729F; }
+      /* Aba aberta: invertida, para continuar obvio onde se esta. */
+      .navbar-default .navbar-nav > .active > a,
+      .navbar-default .navbar-nav > .active > a:hover,
+      .navbar-default .navbar-nav > .active > a:focus {
+        background: #FFFFFF;
+        color: #2C5F8A;
+        font-weight: 700;
+      }
+      /* Botao de menu do celular, que era cinza sobre cinza. */
+      .navbar-default .navbar-toggle { border-color: #FFFFFF; margin-top: 18px; }
+      .navbar-default .navbar-toggle .icon-bar { background: #FFFFFF; }
+      .navbar-default .navbar-toggle:hover,
+      .navbar-default .navbar-toggle:focus { background: #3A729F; }
+
+      /* Barra de controles fixa enquanto o conteudo rola.
+         Duas pecas, e as duas sao necessarias:
+         1) a linha do sidebarLayout vira flex, para a COLUNA da esquerda
+            esticar ate a altura do conteudo. Com o float do Bootstrap a
+            coluna tem a altura do proprio conteudo, e ai nao sobra
+            caminho para o sticky percorrer - ele nao gruda em nada.
+         2) o .well gruda no topo dessa coluna ja esticada.
+         So a linha de dentro do painel da aba e tocada (.tab-pane > .row):
+         as fileiras de caixas de resumo tambem sao .row, e virar flex
+         mudaria a quebra delas. */
+      .tab-pane > .row { display: flex; flex-wrap: wrap; }
+      .tab-pane > .row > div:first-child .well {
+        position: sticky;
+        top: 12px;
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+      }
+
+      /* No celular a barra fica ACIMA do conteudo, e uma coluna grudada
+         comeria a tela inteira. Abaixo de 768px o Bootstrap ja empilha
+         as colunas, entao aqui se desfaz o sticky junto. */
+      @media (max-width: 767px) {
+        .tab-pane > .row { display: block; }
+        .tab-pane > .row > div:first-child .well {
+          position: static;
+          max-height: none;
+          overflow-y: visible;
+        }
+      }
     ")))
   ),
   lapply(ABAS, function(a) a$ui(a$id, dados)),
