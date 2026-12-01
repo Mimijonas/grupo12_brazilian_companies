@@ -1,4 +1,4 @@
-# grupoX_brazilian_companies
+# grupo12
 
 Trabalho final de **CE302 — Elementos de Programação para Estatística** (UFPR,
 2026.2). Análise da base **Brazilian Companies** do TidyTuesday (`2026-01-27`):
