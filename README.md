@@ -1,4 +1,4 @@
-# grupo12
+# grupo12_brazilian_companies
 
 Trabalho final de **CE302 — Elementos de Programação para Estatística** (UFPR,
 2026.2). Análise da base **Brazilian Companies** do TidyTuesday (`2026-01-27`):
@@ -124,17 +124,16 @@ usou e em quê.
   resultados são de responsabilidade dos autores. Todos os valores numéricos
   foram conferidos contra `saidas/tabelas/perfil.txt`, gerado pelos próprios
   scripts, de forma independente do texto.
-
-  **Camila** — Claude (Anthropic) na revisão do relatório (conferência dos
+- **Camila** — Claude (Anthropic) na revisão do relatório (conferência dos
   números contra os dados e correção de inconsistências no texto), na
-  elaboração do roteiro do vídeo e na organização das entregas. O conteúdo
-  final e as falas do vídeo foram revisados pelo grupo.
-
--  **Henrique** — Claude (Anthropic) no apoio ao desenvolvimento das abas
+  elaboração do roteiro do vídeo e na organização das entregas.
+- **Henrique** — Claude (Anthropic) no apoio ao desenvolvimento das abas
   3 (Porte da empresa) e 4 (Natureza jurídica).
-
-   **Maria** — ChatGPT (OpenAI) no desenvolvimento da aba 6 (Cruzamento de
+- **Maria** — ChatGPT (OpenAI) no desenvolvimento da aba 6 (Cruzamento de
   duas categorias).
-
-*Ana Sofia** — ChatGPT (OpenAI) na revisão dos gráficos das abas
+- **Ana Sofia** — ChatGPT (OpenAI) na revisão dos gráficos das abas
   2 (Distribuição do capital social) e 7 (Cauda superior).
+
+Em todos os casos, as decisões analíticas, a escolha das técnicas e a
+interpretação dos resultados são de responsabilidade do grupo, e o código
+gerado com apoio de IA foi revisado e testado pelos integrantes.
