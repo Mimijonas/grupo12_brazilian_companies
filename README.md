@@ -17,8 +17,8 @@ a partir do Cadastro Nacional da Pessoa Jurídica (Receita Federal).
 
 | Item | Link |
 |---|---|
-| Aplicativo Shiny | _a publicar (shinyapps.io)_ |
-| Vídeo de apresentação | _a gravar (YouTube)_ |
+| Aplicativo Shiny | https://brenodias.shinyapps.io/brazilian-companies/ |
+| Vídeo de apresentação | https://youtu.be/1lvWn55EkIo?si=7Im_gzZDxL-QJgTf |
 | Relatório | [`relatorio/relatorio.Rmd`](relatorio/relatorio.Rmd) — **pronto**: 30 páginas A4 em [`relatorio.pdf`](relatorio/relatorio.pdf) |
 
 ## Como rodar
