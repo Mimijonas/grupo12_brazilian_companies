@@ -95,14 +95,14 @@ linha, dois PRs em arquivos diferentes não se encostam. Para somar uma aba:
 | # | Aba | Responsável | Estado |
 |---|---|---|---|
 | 1 | Panorama geral | Breno | **pronta** |
-| 2 | Distribuição do capital social | Breno | **pronta** |
-| 3 | Porte da empresa | Breno | **pronta** |
-| 4 | Natureza jurídica | Breno | **pronta** |
-| 5 | Qualificação do responsável | Breno | **pronta** |
-| 6 | Cruzamento de duas categorias | Breno | **pronta** |
-| 7 | Cauda superior (top 1%) | Breno | **pronta** |
-| 8 | Concentração (Lorenz / Gini) | Breno | **pronta** |
-| 9 | Qualidade do dado | Breno | **pronta** |
+| 2 | Distribuição do capital social | Ana | **pronta** |
+| 3 | Porte da empresa | Henrique | **pronta** |
+| 4 | Natureza jurídica | Henrique | **pronta** |
+| 5 | Qualificação do responsável | Maria | **pronta** |
+| 6 | Cruzamento de duas categorias | Maria | **pronta** |
+| 7 | Cauda superior (top 1%) | Ana | **pronta** |
+| 8 | Concentração (Lorenz / Gini) | Camila | **pronta** |
+| 9 | Qualidade do dado | Camila | **pronta** |
 | 10 | Busca de empresas | Breno | **pronta** |
 
 A divisão acima é uma **proposta** — vale o que o grupo combinar. O que ela leva
@@ -124,3 +124,17 @@ usou e em quê.
   resultados são de responsabilidade dos autores. Todos os valores numéricos
   foram conferidos contra `saidas/tabelas/perfil.txt`, gerado pelos próprios
   scripts, de forma independente do texto.
+
+  **Camila** — Claude (Anthropic) na revisão do relatório (conferência dos
+  números contra os dados e correção de inconsistências no texto), na
+  elaboração do roteiro do vídeo e na organização das entregas. O conteúdo
+  final e as falas do vídeo foram revisados pelo grupo.
+
+-  **Henrique** — Claude (Anthropic) no apoio ao desenvolvimento das abas
+  3 (Porte da empresa) e 4 (Natureza jurídica).
+
+   **Maria** — ChatGPT (OpenAI) no desenvolvimento da aba 6 (Cruzamento de
+  duas categorias).
+
+*Ana Sofia** — ChatGPT (OpenAI) na revisão dos gráficos das abas
+  2 (Distribuição do capital social) e 7 (Cauda superior).
