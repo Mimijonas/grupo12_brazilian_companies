@@ -1,4 +1,4 @@
-# grupoX_brazilian_companies
+# grupo12_brazilian_companies
 
 Trabalho final de **CE302 — Elementos de Programação para Estatística** (UFPR,
 2026.2). Análise da base **Brazilian Companies** do TidyTuesday (`2026-01-27`):
@@ -17,8 +17,8 @@ a partir do Cadastro Nacional da Pessoa Jurídica (Receita Federal).
 
 | Item | Link |
 |---|---|
-| Aplicativo Shiny | _a publicar (shinyapps.io)_ |
-| Vídeo de apresentação | _a gravar (YouTube)_ |
+| Aplicativo Shiny | <https://brenodias.shinyapps.io/brazilian-companies/> |
+| Vídeo de apresentação | <https://youtu.be/1lvWn55EkIo> |
 | Relatório | [`relatorio/relatorio.Rmd`](relatorio/relatorio.Rmd) — **pronto**: 30 páginas A4 em [`relatorio.pdf`](relatorio/relatorio.pdf) |
 
 ## Como rodar
@@ -117,6 +117,8 @@ Conforme exigido no enunciado: o uso de inteligência artificial deve ser
 declarado em todas as partes do projeto. Cada integrante registra aqui o que
 usou e em quê.
 
+- **Aplicativo, relatório e vídeo** — o aplicativo traz a declaração no rodapé
+  e o relatório no Apêndice C.
 - **Breno** — Claude (Anthropic) no apoio à estruturação do código de
   importação e tratamento (`scripts/`), na construção dos módulos do
   aplicativo (`R/aba*.R`) e na revisão da redação do relatório. As decisões

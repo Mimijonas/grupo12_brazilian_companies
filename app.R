@@ -41,7 +41,10 @@ rodape <- tags$div(
   "Dados: TidyTuesday 2026-01-27 (Brazilian Companies), a partir do",
   "Cadastro Nacional da Pessoa Jurídica — Receita Federal.",
   tags$br(),
-  "141.332 empresas com capital social declarado acima de R$ 150 mil."
+  "141.332 empresas com capital social declarado acima de R$ 150 mil.",
+  tags$br(),
+  "Declaração de uso de IA: o código deste aplicativo foi desenvolvido com",
+  "apoio do assistente Claude (Anthropic); a responsabilidade é dos autores."
 )
 
 # do.call, e nao navbarPage(...) direto: o numero de abas vem da lista ABAS,
@@ -68,17 +71,20 @@ ui <- do.call(navbarPage, c(
         padding-top: 20px;
         padding-bottom: 12px;
       }
+      /* Abas fechadas num azul um pouco mais claro; a aberta no mesmo azul
+         da faixa do titulo, ligada a ela. O claro foi escolhido para o texto
+         branco continuar legivel (contraste acima de 4,5). */
       .navbar-default .navbar-nav > li > a,
-      .navbar-default .navbar-nav > li > a:hover,
-      .navbar-default .navbar-nav > li > a:focus { color: #FFFFFF; }
-      .navbar-default .navbar-nav > li > a:hover,
-      .navbar-default .navbar-nav > li > a:focus { background: #3A729F; }
-      /* Aba aberta: invertida, para continuar obvio onde se esta. */
+      .navbar-default .navbar-nav > li > a:focus {
+        background: #427AA6;
+        color: #FFFFFF;
+      }
+      .navbar-default .navbar-nav > li > a:hover { background: #386C97; color: #FFFFFF; }
       .navbar-default .navbar-nav > .active > a,
       .navbar-default .navbar-nav > .active > a:hover,
       .navbar-default .navbar-nav > .active > a:focus {
-        background: #FFFFFF;
-        color: #2C5F8A;
+        background: #2C5F8A;
+        color: #FFFFFF;
         font-weight: 700;
       }
       /* Botao de menu do celular, que era cinza sobre cinza. */
