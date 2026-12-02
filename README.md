@@ -135,5 +135,5 @@ usou e em quê.
   2 (Distribuição do capital social) e 7 (Cauda superior).
 
 Em todos os casos, as decisões analíticas, a escolha das técnicas e a
-interpretação dos resultados são de responsabilidade do grupo, e o código
+interpretação dos resultados são de responsabilidade do grupo, e algumas partes do código foram
 gerado com apoio de IA foi revisado e testado pelos integrantes.
